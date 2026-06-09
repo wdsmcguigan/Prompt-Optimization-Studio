@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#4f46e5"/>
+    </linearGradient>
+    <radialGradient id="hl" cx="30%" cy="24%" r="80%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#g)"/>
+       <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#hl)"/>
+  <path d="M 256 66 Q 295.59797974644664 216.40202025355333 446 256 Q 295.59797974644664 295.59797974644664 256 446 Q 216.40202025355333 295.59797974644664 66 256 Q 216.40202025355333 216.40202025355333 256 66 Z" fill="#0b1220" opacity="0.18" transform="translate(0,7)"/>
+  <path d="M 256 66 Q 295.59797974644664 216.40202025355333 446 256 Q 295.59797974644664 295.59797974644664 256 446 Q 216.40202025355333 295.59797974644664 66 256 Q 216.40202025355333 216.40202025355333 256 66 Z" fill="#ffffff"/>
+  <path d="M 392 98 Q 399.0710678118655 124.92893218813452 426 132 Q 399.0710678118655 139.07106781186548 392 166 Q 384.9289321881345 139.07106781186548 358 132 Q 384.9289321881345 124.92893218813452 392 98 Z" fill="#ffffff" opacity="0.92"/>
+</svg>

@@ -55,8 +55,21 @@ Selectable in the UI and enforced server-side (`api/optimize.ts`):
 ## Project layout
 
 ```
-api/optimize.ts   Serverless function — builds the prompt, calls Claude, returns JSON
-src/App.tsx       The UI
-src/main.tsx      React entry point
-index.html        HTML shell
+api/optimize.ts          Serverless function — builds the prompt, routes to the provider, returns JSON
+src/App.tsx              The UI
+src/main.tsx             React entry point
+index.html               HTML shell (favicon / manifest / iOS meta tags)
+public/                  Static assets served at the site root
+  manifest.webmanifest   PWA manifest (name, theme color, icons)
+  icon-*.png, favicon.*  Home-screen / favicon icons
+scripts/generate-icons.mjs  Regenerates the icons from the brand sparkle mark
+```
+
+## App icons
+
+The home-screen / favicon icons are committed under `public/`. To tweak the design
+(colors, sparkle shape), edit `scripts/generate-icons.mjs` and regenerate:
+
+```bash
+npm i sharp --no-save && node scripts/generate-icons.mjs
 ```
