@@ -2,12 +2,20 @@ import { useState, type CSSProperties } from "react";
 
 type BadgeColor = "blue" | "green" | "purple";
 type StepColor = "blue" | "green" | "amber";
+type Provider = "anthropic" | "google";
 
-const MODELS: { value: string; label: string; badge: string; color: BadgeColor }[] = [
-  { value: "claude-haiku-4-5", label: "Haiku 4.5", badge: "Default", color: "blue" },
-  { value: "claude-sonnet-4-6", label: "Sonnet 4.6", badge: "Recommended", color: "green" },
-  { value: "claude-opus-4-8", label: "Opus 4.8", badge: "Premium", color: "purple" },
+const MODELS: { value: string; label: string; badge: string; color: BadgeColor; provider: Provider }[] = [
+  { value: "claude-haiku-4-5", label: "Haiku 4.5", badge: "Fast", color: "blue", provider: "anthropic" },
+  { value: "claude-sonnet-4-6", label: "Sonnet 4.6", badge: "Balanced", color: "green", provider: "anthropic" },
+  { value: "claude-opus-4-8", label: "Opus 4.8", badge: "Premium", color: "purple", provider: "anthropic" },
+  { value: "gemini-2.5-flash", label: "Gemini 2.5 Flash", badge: "Fast", color: "blue", provider: "google" },
+  { value: "gemini-2.5-pro", label: "Gemini 2.5 Pro", badge: "Premium", color: "purple", provider: "google" },
 ];
+
+const PROVIDER_LABELS: Record<Provider, string> = {
+  anthropic: "Anthropic · Claude",
+  google: "Google · Gemini",
+};
 
 const CRITICS = [
   { value: "consistency", label: "Consistency", description: "Eliminate contradictions & verify logical flow" },
@@ -103,13 +111,20 @@ export default function App() {
             </div>
           </div>
           {modelOpen && (
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginTop: 14 }}>
-              {MODELS.map((m) => (
-                <label key={m.value} style={{ ...optionCard, ...(model === m.value ? optionCardActive : {}) }}>
-                  <input type="radio" name="model" value={m.value} checked={model === m.value} onChange={() => setModel(m.value)} style={{ display: "none" }} />
-                  <span style={{ fontSize: 11, padding: "2px 6px", borderRadius: 99, fontWeight: 600, ...badgeStyle(m.color) }}>{m.badge}</span>
-                  <span style={{ fontSize: 13, fontWeight: 600, color: "#1e293b" }}>{m.label}</span>
-                </label>
+            <div style={{ marginTop: 14, display: "flex", flexDirection: "column", gap: 14 }}>
+              {(["anthropic", "google"] as Provider[]).map((prov) => (
+                <div key={prov}>
+                  <div style={{ fontSize: 11, fontWeight: 600, color: "#94a3b8", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 6 }}>{PROVIDER_LABELS[prov]}</div>
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
+                    {MODELS.filter((m) => m.provider === prov).map((m) => (
+                      <label key={m.value} style={{ ...optionCard, ...(model === m.value ? optionCardActive : {}) }}>
+                        <input type="radio" name="model" value={m.value} checked={model === m.value} onChange={() => setModel(m.value)} style={{ display: "none" }} />
+                        <span style={{ fontSize: 11, padding: "2px 6px", borderRadius: 99, fontWeight: 600, ...badgeStyle(m.color) }}>{m.badge}</span>
+                        <span style={{ fontSize: 13, fontWeight: 600, color: "#1e293b" }}>{m.label}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           )}
